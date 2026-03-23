@@ -15,4 +15,4 @@ A tool to visualize the behavior of the `Q_rsqrt` algorithm and perform speed be
 
 ---
 
-### [Run the Fast InvSqrt Visualizer](https://bitsundbolts.github.io)
+### [Run the Fast InvSqrt Visualizer](https://bitsundbolts.github.io/RSQRT/RSQRT.html)
