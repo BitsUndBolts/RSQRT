@@ -1,12 +1,14 @@
 # RSQRT
-Tool to visualize what Q_rsqrt was doing and benchmarking
 
-Sample calls: 
+A tool to visualize the behavior of the `Q_rsqrt` algorithm and perform speed benchmarking.
 
-1) 10,000 iterations, color mode
-RSQRT 10000 color
+### Sample Calls
 
-2) 10,000 iterations, grayscale
-RSQRT 10000
 
-Depending on CPU, you have to increase iterations to get a meaningful result from the benchmarks.
+| Command | Iterations | Mode |
+| :--- | :--- | :--- |
+| `RSQRT 10000 color` | 10,000 | **Color** |
+| `RSQRT 10000` | 10,000 | **Grayscale** |
+
+> [!TIP]
+> Depending on your CPU, you may need to **increase the iteration count** to get a meaningful result from the benchmarks.
