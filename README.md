@@ -12,3 +12,7 @@ A tool to visualize the behavior of the `Q_rsqrt` algorithm and perform speed be
 
 > [!TIP]
 > Depending on your CPU, you may need to **increase the iteration count** to get a meaningful result from the benchmarks.
+
+---
+
+### [Run the Fast InvSqrt Visualizer](https://bitsundbolts.github.io)
