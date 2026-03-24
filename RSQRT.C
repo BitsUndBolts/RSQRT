@@ -51,7 +51,7 @@ void set_txt() {
     int386(0x10, &r, &r);
 }
 
-void draw_text(int x, int y, char* str) {
+void draw_text(int x, int y, char* str, int textColor) {
     union REGS r;
     while (*str != '\0') {
         r.h.ah = 0x02;
@@ -62,7 +62,7 @@ void draw_text(int x, int y, char* str) {
         r.h.ah = 0x09;
         r.h.al = *str++;
         r.h.bh = 0;
-        r.h.bl = 15; /* Standard white in most palettes */
+        r.h.bl = textColor; /* Standard white in most palettes */
         r.w.cx = 1;
         int386(0x10, &r, &r);
         x++;
@@ -74,8 +74,8 @@ int main(int argc, char *argv[]) {
     volatile float res;
     int32_t i, step, iterations = 1000L;
     clock_t start, end;
-    double t_std, t_fix, t_raw;
-    int use_grayscale = 1;
+    double t_fix, t_raw;
+    int use_grayscale = 1, textColor = 255;
 
     /* Parse Arguments */
     if (argc > 1) {
@@ -88,6 +88,7 @@ int main(int argc, char *argv[]) {
         /* Check the second argument for the color flag */
         if (argc > 2 && strcmp(argv[2], "color") == 0) {
             use_grayscale = 0;
+            textColor = 15;
         }
     }
 
@@ -107,8 +108,7 @@ int main(int argc, char *argv[]) {
         if (i % step == 0) { printf("."); fflush(stdout); }
     }
     end = clock();
-    t_std = (double)(end - start) / CLOCKS_PER_SEC;
-    printf(" %.3f sec\n", t_std);
+    printf(" %ld ms\n", (long)(end - start) * 1000 / CLOCKS_PER_SEC);
 
     /* 2. Fast (Newton-Raphson) */
     printf("2. Newton-Raphson:    ");
@@ -119,8 +119,7 @@ int main(int argc, char *argv[]) {
         if (i % step == 0) { printf("."); fflush(stdout); }
     } 
     end = clock();
-    t_fix = (double)(end - start) / CLOCKS_PER_SEC;
-    printf(" %.3f sec\n", t_fix);
+    printf(" %ld ms\n", (long)(end - start) * 1000 / CLOCKS_PER_SEC);
 
     /* 3. Fast (BIT-HACK only) */
     printf("3. Fast (BIT-HACK):   ");
@@ -131,12 +130,15 @@ int main(int argc, char *argv[]) {
         if (i % step == 0) { printf("."); fflush(stdout); }
     }
     end = clock();
-    t_raw = (double)(end - start) / CLOCKS_PER_SEC;
-    printf(" %.3f sec\n", t_raw);
+    printf(" %ld ms\n", (long)(end - start) * 1000 / CLOCKS_PER_SEC);
 
-    printf("\nPress any key for visual test...");
+    printf("\nPress any key for visual test (ESC to exit)... ");
     fflush(stdout);
-    getch();
+
+    if (getch() == 27) {
+        printf("\nAborted by user.\n");
+        return 0; 
+    }
 
     set_vga();
     
@@ -176,9 +178,9 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    draw_text(3, 1, "CPU/FPU");
-    draw_text(17, 1, "NEWTON");
-    draw_text(29, 1, "BIT-HACK");
+    draw_text(3, 1, "CPU/FPU", textColor);
+    draw_text(17, 1, "NEWTON", textColor);
+    draw_text(29, 1, "BIT-HACK", textColor);
 
     getch();
 
