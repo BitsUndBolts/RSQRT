@@ -15,4 +15,13 @@ A tool to visualize the behavior of the `Q_rsqrt` algorithm and perform speed be
 
 ---
 
-### [Run the Fast InvSqrt Visualizer](https://bitsundbolts.github.io/RSQRT/RSQRT.html)
+### Compilation
+To compile using [Open Watcom 2.0](https://github.com/open-watcom/open-watcom-v2?tab=readme-ov-file):
+
+```bash
+wcl386 -l=dos4g -fpi rsqrt.c
+```
+
+---
+### Fast Inverse Square Root Visualizer
+You can run the [Visualizer](https://bitsundbolts.github.io/RSQRT/RSQRT.html) right here on github.
